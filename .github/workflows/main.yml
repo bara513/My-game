@@ -2,7 +2,7 @@ name: Build Hibr APK
 on:
   workflow_dispatch:
   push:
-    paths: [hibr.zip]
+    paths: [hibr.zip, .github/workflows/main.yml]
 
 env:
   V: "4.8"
@@ -44,6 +44,7 @@ jobs:
           GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           unzip -q hibr.zip -d game
+          chmod -R u+rwX game
           godot --headless --path game --import
           godot --headless --path game --install-android-build-template --export-debug "Android" $PWD/Hibr.apk
           test -f Hibr.apk
